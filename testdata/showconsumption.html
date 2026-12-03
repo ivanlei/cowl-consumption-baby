@@ -1,0 +1,30 @@
+<!--
+  A made-up showconsumption.php, carrying every shape the parse in relay/ccb_data.ash depends
+  on and nobody's actual record. Counts, and which items appear at all, are invented.
+
+  What it is here to exercise, in order:
+    - the two tables, told apart only by the named booze anchor between them (not spelled
+      out here: the parse splits the page on that text, and a copy of it in this comment
+      would split it at the top)
+    - the YOUR FAVORITE! cell on the top row of each, which sits inside the row's markup
+    - counts with thousands commas, at four digits and at five
+    - a name with an apostrophe in it, resolved by its descid and not by its text
+    - a descid that is no longer an item, which is skipped rather than guessed at
+    - a cafe pseudoitem, whose descid is a quoted string rather than a number and which is
+      skipped for that reason -- it is not an item, so it can have no row
+    - a count cell carrying an attribute, which KoL writes on some rows and which must not
+      decide whether the row is read
+    - the whichfood/whichbooze <select>s, whose <option>s name the same foods and must not be
+      read as rows
+    - both row shapes KoL writes: the food table leaves <tr> unclosed, the booze table closes it
+-->
+<html><head>
+<script language=Javascript src=/images/scripts/window.js></script>
+<link rel="stylesheet" href="/basics.1.css" /></head>
+
+<body>
+<centeR><table width=95% cellspacing=0 cellpadding=0><tr><td style="background-color: blue" align=center ><b style="color: white">Food and Booze Consumption</b></td></tr><tr><td style="padding: 5px; border: 1px solid blue;"><center><table><tr><td><center><b>You have consumed the following food items:</b><p><table cellpadding=3><tr><td><table cellpadding=3><tr><td align=right><font size=1><b>YOUR FAVORITE!</b></font></td><td width=300 valign=top><a class=nounder href='javascript:descitem(388744461);'>Hell ramen</a>&nbsp;&nbsp;&nbsp;</td><td>1,234</td><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(490489381);'>fortune cookie</a>&nbsp;&nbsp;&nbsp;</td><td>12,345</td><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(589253744);'>herb brownies</a>&nbsp;&nbsp;&nbsp;</td><td>420</td><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(258842037);'>white chocolate chip cookies</a>&nbsp;&nbsp;&nbsp;</td><td valign=top>3</td><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(791966504);'>bowl of oriole's nest soup</a>&nbsp;&nbsp;&nbsp;</td><td>1</td><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(111111111);'>a food KoL has since retired</a>&nbsp;&nbsp;&nbsp;</td><td>7</td><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem("-103_food");'>video games hot dog</a>&nbsp;&nbsp;&nbsp;</td><td valign=top>6</td></table></td></tr></table>
+<p>Declare your favorite food: <form><select name=whichfood><option value=0>(whatever you've eaten the most of)</option><option value=1518>Hell ramen</option><option value=217>herb brownies</option><option value=319>fortune cookie</option></select> <input class=button type=submit value=Declare!></form>
+<p><a name='booze'><b>You have consumed the following booze items:</b><p><table><tr><td><table cellpadding=3><tr><td align=right><font size=1><b>YOUR FAVORITE!</b></font></td><td width=300 valign=top><a class=nounder href='javascript:descitem(237514263);'>gimlet</a>&nbsp;&nbsp;&nbsp;</td><td>239</td></tr><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(950562787);'>Ram's Face Lager</a>&nbsp;&nbsp;&nbsp;</td><td>1,500</td></tr><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(773813277);'>perpendicular hula</a>&nbsp;&nbsp;&nbsp;</td><td>163</td></tr><tr><td align=right></td><td width=300 valign=top><a class=nounder href='javascript:descitem(222222222);'>a booze KoL has since retired</a>&nbsp;&nbsp;&nbsp;</td><td>9</td></tr></table></td></tr></table>
+<p>Declare your favorite booze: <form><select name=whichbooze><option value=0>(whatever you've drunk the most of)</option><option value=1434>gimlet</option><option value=1566>zmobie</option></select> <input class=button type=submit value=Declare!></form>
+<p><center><a href="showconsumption.php?recent=1">Sort by Recentness of Consumption</a></p><p><center><a href="charsheet.php">Back to Your Character</a></center></td></tr></table></center></td></tr><tr><td height=4></td></tr></table></center></body></html>

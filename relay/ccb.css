@@ -1,0 +1,292 @@
+/* ccb.css -- the Consumption page.
+ *
+ * The look is our other relay pages': the same tab geometry, the same 13px Arial body, the same
+ * muted-note grey, and the quality colours KoL itself uses. The tokens are this page's own
+ * (--ccb-*) rather than a shared file's, because this installs into the same relay folder as
+ * everything else and a shared name would be two projects overwriting one file.
+ *
+ * Every colour is a light-dark() pair, so the page follows the browser's own light or dark
+ * without a class or a script. That needs the color-scheme below: without it light-dark() has
+ * nothing to choose between and every pair silently resolves to its light half, which is a page
+ * that looks finished and ignores dark mode.
+ */
+
+:root {
+	color-scheme: light dark;
+	--ccb-page:   light-dark(#fff, #000);
+	--ccb-ink:    light-dark(#000, #d6d9dd);
+	--ccb-note:   light-dark(#666, #a3a9b1);
+	--ccb-panel:  light-dark(#f4f4f4, #191c21);
+	--ccb-edge:   light-dark(#ccc, #4a515b);
+	--ccb-rule:   light-dark(#888, #7d8590);
+	--ccb-row:    light-dark(#fafafa, #12151a);
+	--ccb-hover:  light-dark(#eef3fb, #1c2533);
+	--ccb-big:    light-dark(#1d4f91, #7aa2ff);
+	--ccb-ok:     light-dark(green, #5fab5f);
+	--ccb-bad:    light-dark(#a00, #f0756d);
+
+	/* KoL's own quality colours, the same values our other pages use. decent has none, because
+	 * KoL gives a decent item no colour at all; drippy, quest and unknown have none either, so
+	 * they take the muted ink rather than a colour invented here. */
+	--ccb-q-crappy:  light-dark(#999999, #8b9096);
+	--ccb-q-good:    light-dark(green, #5fab5f);
+	--ccb-q-awesome: light-dark(blue, #6f9bff);
+	--ccb-q-epic:    light-dark(blueviolet, #b08aff);
+
+	/* The spectrum the four grades above EPIC are written in, copied value for value from
+	 * the theme our other relay pages share, so a name reads the same here as it does on a
+	 * game page. */
+	--ccb-spectrum-1: light-dark(#e40303, #ff5b5b);
+	--ccb-spectrum-2: light-dark(#ff8c00, #ffa83d);
+	--ccb-spectrum-3: light-dark(#dca300, #e8c04a);
+	--ccb-spectrum-4: light-dark(#008026, #35b35a);
+	--ccb-spectrum-5: light-dark(#24408e, #5b7fd4);
+	--ccb-spectrum-6: light-dark(#732982, #b964c8);
+}
+
+body {
+	background: var(--ccb-page);
+	color: var(--ccb-ink);
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	margin: 0;
+	padding: 8px;
+}
+
+#ccb { max-width: 1100px; margin: 0 auto; }
+#ccb h1 { font-size: 18px; margin: 4px 0 6px; }
+.ccb-lede { color: var(--ccb-note); margin: 0 0 10px; line-height: 1.4; max-width: 70em; }
+
+/* The heading, with the drawing beside it. A row rather than a float, so the picture sets the
+ * block's height and the words sit against it however long they run. */
+.ccb-head { display: flex; align-items: center; gap: 14px; }
+.ccb-head h1 { margin: 0 0 4px; }
+.ccb-head-text { min-width: 0; }
+
+/* The drawing, written into the page by ccbDrawing(). It is one path on a transparent ground, so
+ * the colour is this page's to set: currentColor takes the body's ink, which is a light-dark()
+ * pair, so the lines are black on white and white on black with no second copy and no filter.
+ * A CSS rule beats the fill="#1A171B" presentation attribute in the file, which is why that file
+ * can stay exactly as Openclipart published it.
+ *
+ * flex-shrink is off so a narrow window squeezes the words, which wrap, rather than the drawing,
+ * which would only get small. line-height: 0 keeps the span from adding a text line's descender
+ * under it. */
+.ccb-hero { flex: 0 0 auto; color: var(--ccb-ink); line-height: 0; }
+.ccb-hero svg { display: block; height: 112px; width: auto; }
+.ccb-hero svg path { fill: currentColor; }
+
+@media (max-width: 560px) {
+	.ccb-hero svg { height: 76px; }
+}
+.ccb-note { color: var(--ccb-note); margin: 8px 0; line-height: 1.4; }
+
+/* --- The tabs ----------------------------------------------------------------- */
+.ccb-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--ccb-rule); margin-bottom: 12px; }
+.ccb-tab {
+	padding: 6px 16px;
+	font-size: 14px;
+	border: 1px solid var(--ccb-edge);
+	border-bottom: none;
+	border-radius: 6px 6px 0 0;
+	background: var(--ccb-panel);
+	color: var(--ccb-note);
+	cursor: pointer;
+}
+.ccb-tab.ccb-on {
+	background: var(--ccb-page);
+	color: var(--ccb-ink);
+	font-weight: bold;
+	border-color: var(--ccb-rule);
+}
+.ccb-pane[hidden] { display: none; }
+
+/* --- Controls ----------------------------------------------------------------- */
+.ccb-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ccb-btn, .ccb-go {
+	padding: 4px 10px;
+	border: 1px solid var(--ccb-edge);
+	border-radius: 4px;
+	background: var(--ccb-panel);
+	color: var(--ccb-ink);
+	cursor: pointer;
+	font-size: 12px;
+}
+.ccb-btn.ccb-open { font-weight: bold; border-color: var(--ccb-big); }
+.ccb-cap input { width: 7em; font-size: 13px; padding: 3px 6px; margin: 0 4px; }
+
+/* Find by name. Wider than the cap box because a name is long and a number is not, and it comes
+ * first in the row because it is the control reached for most. */
+.ccb-find input { width: 14em; font-size: 13px; padding: 3px 6px; margin-left: 4px; }
+
+/* How many carry the name typed, said beside the pane's own count. It is a count of names and
+ * not of visible rows -- the quality ticks hide rows too -- so it reads "are named like that"
+ * rather than "shown". */
+.ccb-found { color: var(--ccb-note); }
+.ccb-badge {
+	display: inline-block;
+	min-width: 1.4em;
+	padding: 0 4px;
+	border-radius: 9px;
+	background: var(--ccb-big);
+	color: var(--ccb-page);
+	font-weight: bold;
+	text-align: center;
+}
+.ccb-said { margin: 6px 0; min-height: 1.2em; color: var(--ccb-note); }
+.ccb-said.ccb-is-bad { color: var(--ccb-bad); font-weight: bold; }
+.ccb-said.ccb-is-ok { color: var(--ccb-ok); }
+
+/* --- The filters -------------------------------------------------------------- */
+.ccb-panel {
+	border: 1px solid var(--ccb-edge);
+	border-radius: 6px;
+	background: var(--ccb-panel);
+	padding: 8px 12px;
+	margin: 8px 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 28px;
+}
+.ccb-panel[hidden] { display: none; }
+.ccb-group-head { font-weight: bold; margin-bottom: 4px; }
+.ccb-tick { display: block; cursor: pointer; white-space: nowrap; line-height: 1.6; }
+.ccb-tick input { margin-right: 5px; }
+
+/* --- The table ---------------------------------------------------------------- */
+.ccb-wrap { overflow-x: auto; }
+.ccb-table { border-collapse: collapse; width: 100%; }
+.ccb-table th, .ccb-table td { padding: 2px 8px; border-bottom: 1px solid var(--ccb-edge); }
+.ccb-table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: var(--ccb-page);
+	border-bottom: 2px solid var(--ccb-rule);
+	text-align: right;
+	white-space: nowrap;
+}
+.ccb-th { cursor: pointer; }
+.ccb-th:hover, .ccb-th:focus { color: var(--ccb-big); }
+.ccb-th-plain { cursor: default; }
+.ccb-table thead th.ccb-th[data-sort="name"],
+.ccb-table thead th.ccb-th[data-sort="q"] { text-align: left; }
+.ccb-sorted::after { content: " \25BC"; font-size: 9px; }
+.ccb-sorted.ccb-up::after { content: " \25B2"; }
+
+.ccb-row:nth-child(even) { background: var(--ccb-row); }
+.ccb-row:hover { background: var(--ccb-hover); }
+.ccb-num { text-align: right; white-space: nowrap; }
+.ccb-name { text-align: left; }
+.ccb-q { text-align: left; white-space: nowrap; }
+.ccb-icon { width: 34px; }
+.ccb-img { cursor: pointer; vertical-align: middle; }
+.ccb-per { font-weight: bold; }
+.ccb-do { white-space: nowrap; text-align: left; }
+.ccb-do .ccb-go { margin-right: 4px; padding: 2px 8px; }
+
+/* The buttons stay against the right edge while the rest of the table scrolls under them.
+ *
+ * On a tablet the table is about 110px wider than the window -- the quality column alone is
+ * 190px, because "super ultra mega turbo EPIC" is a real quality -- so without this, acting on a
+ * row means scrolling sideways first, on the page most likely to be read on one. Pinned, a
+ * sideways scroll only ever hides the middle columns, and where the table fits it changes
+ * nothing at all.
+ *
+ * A sticky cell has to paint its own background or the scrolled content shows through it, and a
+ * td does not paint the row's. So the three rules below mirror the striping above and have to
+ * stay in step with it -- that is the cost of this, and it is why they sit next to each other. */
+.ccb-table td.ccb-do,
+.ccb-table thead th:last-child {
+	position: sticky;
+	right: 0;
+	background: var(--ccb-page);
+	border-left: 1px solid var(--ccb-edge);
+}
+.ccb-table thead th:last-child { z-index: 3; }
+.ccb-row:nth-child(even) td.ccb-do { background: var(--ccb-row); }
+.ccb-row:hover td.ccb-do { background: var(--ccb-hover); }
+.ccb-rowsaid { color: var(--ccb-note); }
+.ccb-rowsaid.ccb-is-bad { color: var(--ccb-bad); }
+.ccb-rowsaid.ccb-is-ok { color: var(--ccb-ok); }
+
+/* Quality, on the item's own name and on the tick that hides it, so pressing a quality points at
+ * the names rather than at a legend for them and the two cannot drift. */
+.ccb-q-crappy  { color: var(--ccb-q-crappy); }
+.ccb-q-good    { color: var(--ccb-q-good); }
+.ccb-q-awesome { color: var(--ccb-q-awesome); }
+.ccb-q-epic    { color: var(--ccb-q-epic); }
+
+/* Above EPIC -- super EPIC and its three longer helpings -- is written in the spectrum rather
+ * than in a colour, because any single colour for them would say what EPIC's blueviolet already
+ * says. Our other relay pages give those grades the same treatment, for the same reason.
+ *
+ * The gradient is clipped to the glyphs. blueviolet is set first and is what shows anywhere the
+ * clip is unsupported, so the worst case is a name that looks EPIC rather than one that is
+ * invisible. background-size pins the gradient to the text's own box, so a long name and a short
+ * one each get the whole spectrum instead of a slice of a shared one. */
+.ccb-q-above {
+	color: var(--ccb-q-epic);
+	font-weight: bold;
+	background-image: linear-gradient(90deg,
+		var(--ccb-spectrum-1), var(--ccb-spectrum-2), var(--ccb-spectrum-3),
+		var(--ccb-spectrum-4), var(--ccb-spectrum-5), var(--ccb-spectrum-6));
+	background-size: 100% 100%;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+	.ccb-q-above {
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+}
+.ccb-q-decent,
+.ccb-q-drippy,
+.ccb-q-quest,
+.ccb-q-unknown { color: inherit; }
+.ccb-q-drippy, .ccb-q-quest, .ccb-q-unknown { color: var(--ccb-note); }
+a.ccb-wiki { text-decoration: none; }
+a.ccb-wiki:hover { text-decoration: underline; }
+
+/* --- Filtering, done here rather than in script ------------------------------- */
+/* A class on the wrapper and an attribute on the row: hiding a thousand rows is one class
+ * change, which is what keeps this page quick on a tablet. */
+.ccb-hide-crappy  .ccb-row[data-q="crappy"],
+.ccb-hide-decent  .ccb-row[data-q="decent"],
+.ccb-hide-good    .ccb-row[data-q="good"],
+.ccb-hide-awesome .ccb-row[data-q="awesome"],
+.ccb-hide-epic    .ccb-row[data-q="epic"],
+.ccb-hide-above   .ccb-row[data-q="above"],
+.ccb-hide-drippy  .ccb-row[data-q="drippy"],
+.ccb-hide-quest   .ccb-row[data-q="quest"],
+.ccb-hide-unknown .ccb-row[data-q="unknown"] { display: none; }
+
+.ccb-only-own .ccb-row:not([data-have]) { display: none; }
+.ccb-only-never .ccb-row:not([data-never]) { display: none; }
+
+/* --- The popover -------------------------------------------------------------- */
+/* Anchored to the image, scrolling with the page, closed by a click or Escape outside it --
+ * the popover shape our pages use for "what is this thing". */
+.ccb-pop {
+	position: absolute;
+	z-index: 1001;
+	max-width: 320px;
+	padding: 8px 10px;
+	border: 1px solid var(--ccb-rule);
+	border-radius: 6px;
+	background: var(--ccb-page);
+	color: var(--ccb-ink);
+	box-shadow: 0 2px 10px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+	line-height: 1.45;
+}
+.ccb-pop[hidden] { display: none; }
+.ccb-pop-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.ccb-pop-head img { width: 30px; height: 30px; }
+.ccb-pop-name { font-weight: bold; }
+.ccb-pop dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 0 0 6px; }
+.ccb-pop dt { color: var(--ccb-note); }
+.ccb-pop dd { margin: 0; }
+.ccb-pop-desc { margin: 6px 0 0; color: var(--ccb-ink); }
+.ccb-pop-desc b { font-weight: bold; }
+.ccb-pop-wiki { display: inline-block; margin-top: 6px; }
