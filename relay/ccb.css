@@ -211,11 +211,20 @@ body {
 .ccb-rowsaid.ccb-is-ok { color: var(--ccb-ok); }
 
 /* Quality, on the item's own name and on the tick that hides it, so pressing a quality points at
- * the names rather than at a legend for them and the two cannot drift. */
-.ccb-q-crappy  { color: var(--ccb-q-crappy); }
-.ccb-q-good    { color: var(--ccb-q-good); }
-.ccb-q-awesome { color: var(--ccb-q-awesome); }
-.ccb-q-epic    { color: var(--ccb-q-epic); }
+ * the names rather than at a legend for them and the two cannot drift.
+ *
+ * Every grade states -webkit-text-fill-color as well as color, and the two always agree. That
+ * looks redundant, and on a desktop engine it is: a name measures the same with it and without.
+ * It is here because text-fill-color, where it is set at all, is what actually paints the glyphs
+ * and color is only its default -- so anything that puts a fill on a link, which an iPad has
+ * been seen to do and neither a Mac WebKit nor a desktop Chromium reproduces, overpaints a name
+ * that names only color. .ccb-q-above (below) was the one grade already setting a fill, and so
+ * the one grade whose colour survived there, which is what gave the cause away. Keep the pair
+ * together: a grade that sets only color is a grade that can go plain on a device. */
+.ccb-q-crappy  { color: var(--ccb-q-crappy);  -webkit-text-fill-color: var(--ccb-q-crappy); }
+.ccb-q-good    { color: var(--ccb-q-good);    -webkit-text-fill-color: var(--ccb-q-good); }
+.ccb-q-awesome { color: var(--ccb-q-awesome); -webkit-text-fill-color: var(--ccb-q-awesome); }
+.ccb-q-epic    { color: var(--ccb-q-epic);    -webkit-text-fill-color: var(--ccb-q-epic); }
 
 /* Above EPIC -- super EPIC and its three longer helpings -- is written in the spectrum rather
  * than in a colour, because any single colour for them would say what EPIC's blueviolet already
@@ -241,11 +250,15 @@ body {
 		-webkit-text-fill-color: transparent;
 	}
 }
+/* currentColor rather than a value: these take the page's ink, so the fill has to follow whatever
+ * colour they inherited rather than name one. */
 .ccb-q-decent,
 .ccb-q-drippy,
 .ccb-q-quest,
-.ccb-q-unknown { color: inherit; }
-.ccb-q-drippy, .ccb-q-quest, .ccb-q-unknown { color: var(--ccb-note); }
+.ccb-q-unknown { color: inherit; -webkit-text-fill-color: currentColor; }
+.ccb-q-drippy,
+.ccb-q-quest,
+.ccb-q-unknown { color: var(--ccb-note); -webkit-text-fill-color: var(--ccb-note); }
 a.ccb-wiki { text-decoration: none; }
 a.ccb-wiki:hover { text-decoration: underline; }
 
